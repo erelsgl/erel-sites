@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בראשית פרק מט – ברכות יעקב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #1b1510;
@@ -21,32 +21,20 @@
     font-family: "Frank Ruhl Libre", "David", "Times New Roman", serif;
     line-height: 1.6;
   }
-  header {
-    text-align: center;
-    padding: 72px 20px 48px;
-  }
+  header { text-align: center; padding: 72px 20px 48px; }
   header h1 {
     font-size: clamp(2.2rem, 6vw, 4rem);
     font-weight: 900;
     color: var(--gold);
     letter-spacing: 0.02em;
   }
-  header p {
-    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
-    color: var(--muted);
-    margin-top: 8px;
-  }
+  header p { font-size: clamp(1.1rem, 2.6vw, 1.5rem); color: var(--muted); margin-top: 8px; }
+  header .hint { font-size: 1rem; margin-top: 4px; }
   .ornament {
-    width: 140px;
-    height: 1px;
-    margin: 28px auto 0;
+    width: 140px; height: 1px; margin: 28px auto 0;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
-  main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 16px 80px;
-  }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 80px; }
   figure {
     margin: 0 0 64px;
     opacity: 0;
@@ -57,27 +45,75 @@
   figure.missing { display: none; }
   .frame {
     display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(217, 184, 120, 0.25);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(217,184,120,0.25);
+    transition: box-shadow 0.3s ease;
   }
-  .frame img {
-    display: block;
-    width: 100%;
-    height: auto;
+  .frame:hover, .frame:focus-visible {
+    box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 0 2px var(--gold);
+    outline: none;
   }
+  .frame img { display: block; width: 100%; height: auto; }
   figcaption {
-    text-align: center;
-    margin-top: 16px;
-    font-size: 1.25rem;
-    color: var(--gold);
-    font-weight: 700;
+    text-align: center; margin-top: 16px;
+    font-size: 1.25rem; color: var(--gold); font-weight: 700;
   }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 0 20px 48px;
-    font-size: 1rem;
+  footer { text-align: center; color: var(--muted); padding: 0 20px 48px; }
+
+  /* Prompt viewer */
+  .viewer {
+    position: fixed; inset: 0;
+    background: rgba(12, 9, 6, 0.94);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 24px;
+    z-index: 10;
+  }
+  .viewer.open { display: flex; }
+  .viewer-inner {
+    max-width: 1100px; width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .viewer img {
+    width: 100%; max-height: 62vh; object-fit: contain;
+    border-radius: 6px;
+  }
+  .viewer h2 { color: var(--gold); text-align: center; font-size: 1.5rem; }
+  .prompt {
+    direction: ltr; text-align: left;
+    font-family: "Lora", Georgia, serif;
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--cream);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(217,184,120,0.3);
+    border-radius: 6px;
+    padding: 18px 22px;
+  }
+  .prompt .label {
+    display: block;
+    font-style: italic; color: var(--muted);
+    font-size: 0.9rem; margin-bottom: 6px;
+  }
+  .controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .controls button {
+    font-family: inherit; font-size: 1rem;
+    color: var(--cream); background: transparent;
+    border: 1px solid rgba(217,184,120,0.5); border-radius: 4px;
+    padding: 6px 16px; cursor: pointer;
+  }
+  .controls button:hover { background: rgba(217,184,120,0.15); }
+  .close {
+    position: fixed; top: 14px; left: 18px;
+    font-size: 2.2rem; line-height: 1;
+    color: var(--cream); background: none; border: 0; cursor: pointer;
   }
 </style>
 </head>
@@ -85,6 +121,7 @@
 <header>
   <h1>ברכות יעקב</h1>
   <p>בראשית פרק מט, פסוק אחר פסוק</p>
+  <p class="hint">לחצו על תמונה כדי לראות את הפרומפט שיצר אותה</p>
   <div class="ornament"></div>
 </header>
 
@@ -92,11 +129,71 @@
 
 <footer>בראשית מט</footer>
 
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title">
+  <button class="close" id="v-close" aria-label="סגירה">×</button>
+  <div class="viewer-inner">
+    <img id="v-img" alt="">
+    <h2 id="v-title"></h2>
+    <div class="prompt"><span class="label">Gemini prompt</span><span id="v-prompt"></span></div>
+    <div class="controls">
+      <button id="v-prev">→ הקודם</button>
+      <button id="v-open">פתיחת התמונה בגודל מלא</button>
+      <button id="v-next">הבא ←</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  // Verse letters 1–33. Images that don't exist yet are hidden automatically,
-  // so this page keeps working as you add br-49-25-verse.jpg … br-49-33-verse.jpg.
-  const letters = ["א","ב","ג","ד","ה","ו","ז","ח","ט","י","יא","יב","יג","יד","טו","טז","יז","יח","יט","כ","כא","כב","כג","כד","כה","כו","כז","כח","כט","ל","לא","לב","לג"];
+  const STYLE = " Photorealistic photograph, shot on location in the landscapes of ancient Canaan and Egypt, natural light, 85mm lens, shallow depth of field, highly detailed skin, fabric, fur, wool and stone textures, authentic Bronze Age Near Eastern clothing and setting, warm natural tones, aspect ratio 3:2";
+
+  // [verse letter, prompt]. Verses 1–24: the prompts actually used in Gemini.
+  // Verses 25–33: planned prompts. Edit them if you end up using different ones.
+  // Images that don't exist yet are hidden automatically.
+  const verses = [
+    ["א", "Jacob sits up on a low bed inside a large goat-hair tent in the land of Goshen, Egypt, raising one trembling hand to summon his 12 sons, whose figures enter through the open tent flap against the evening light, an atmosphere of solemn expectation." + STYLE],
+    ["ב", "Jacob speaks from his bed with prophetic authority to the twelve brothers gathered in a semicircle around him, some kneeling, some standing, all leaning in to listen, the twelve brothers, each instantly recognizable by his tunic: Reuben in rust-red, Simeon in charcoal-grey, Levi in indigo-blue, Judah in crimson with gold trim, Zebulun in sea-blue, Issachar in earth-brown with a straw head cloth, Dan in olive-green, Gad in ochre with a leather vest, Asher in golden-yellow, Naphtali in leaf-green, Joseph clean-shaven in white Egyptian linen with a gold collar, Benjamin in tan with a grey wolf-fur mantle, warm light of oil lamps on their faces." + STYLE],
+    ["ג", "Reuben stands proudly in front of his brothers with a noble bearing, while Jacob points toward him from his bed, warm light falling on Reuben's face." + STYLE],
+    ["ד", "Reuben stands with downcast eyes and a troubled face beside an overturned clay water jar, the water spilling and running away across the earthen floor of the tent, behind him in shadow an empty bed with rumpled coverings, somber muted light." + STYLE],
+    ["ה", "Simeon stands shoulder to shoulder with Levi, both gripping curved bronze swords with hard defiant expressions, while Jacob turns his face away from them in sorrow." + STYLE],
+    ["ו", "A distant view at dusk of the walled Bronze Age city of Shechem in the hills, thin smoke rising from it and its gate broken, oxen lying abandoned in the fields outside the walls, and in the foreground, seen from behind, Simeon and Levi walking away from the city with swords at their sides, a mood of grief and judgment, no graphic violence."],
+    ["ז", "Aerial photograph over the hills and valleys of the land of Israel, small groups of people and their flocks, led by Simeon and Levi, dispersed among many separate villages and towns, like seeds scattered by the wind, overcast sky with a single shaft of sunlight breaking through."],
+    ["ח", "Judah stands on a rocky height with his hand firmly on the neck of a defeated enemy warrior, while his brothers in their distinctly colored tunics bow before him in honor, sunrise behind him."],
+    ["ט", "Wildlife photograph of a powerful young lion, dressed up the same as Judah, climbing up from a rocky ravine after the hunt and crouching majestically on a ledge, a lioness resting nearby, golden hour light over the Judean hills, a sense of royal power and calm that no one dares disturb."],
+    ["י", "Judah sits enthroned holding an ornate royal scepter, a carved ruler's staff resting between his feet, while crowds of people from many nations approach from afar to pay homage, radiant light on the horizon."],
+    ["יא", "A lush vineyard in the Judean hills so abundant that a young donkey is tied to a heavy grapevine laden with dark grape clusters, Judah treads grapes in a stone winepress overflowing with deep red juice that splashes his garments, warm late-summer light."],
+    ["יב", "Close-up portrait of Judah smiling with gleaming white teeth and bright eyes, holding a cup of red wine beside a clay pitcher of fresh white milk on a wooden table, flocks of goats and vineyards softly blurred in the background."],
+    ["יג", "Zebulun stands on the Mediterranean shore at a natural harbor coiling a rope, ancient wooden merchant ships being unloaded behind him, the Phoenician city of Sidon visible far along the coast, turquoise sea, bright sunlight."],
+    ["יד", "A strong, big-boned donkey lying down to rest between two loaded packs on a pastoral hillside between stone sheepfolds, and beside it Issachar resting peacefully, Jezreel Valley in the background."],
+    ["טו", "Issachar bends his shoulder to carry a heavy load of wheat sheaves while gazing contentedly over a fertile green valley with golden fields, other laborers working the land behind him."],
+    ["טז", "Dan sits on a stone seat at a city gate as a judge, elders beside him, people of his tribe bringing their disputes before him, a wise and attentive expression, clear morning light."],
+    ["יז", "Action photograph on a dusty mountain path: a viper, dressed up the same as Dan, hidden at the edge of the path strikes at the heel of a galloping warhorse, the horse rears up and its armored rider falls backward, dust swirling, fast shutter freezing the motion."],
+    ["יח", "Dan stands near Jacob's bed. Jacob lifts his eyes and open hands upward in heartfelt prayer from his bed, praying for Dan's redemption. A soft beam of sunlight descending through an opening in the tent roof, dust motes in the light, quiet spiritual atmosphere, no depiction of God."],
+    ["יט", "Gad leads his warriors in pursuit of a fleeing raiding band across the rugged hills of Gilead east of the Jordan, spears raised, dust in the air, dynamic movement."],
+    ["כ", "Asher presides over a rich table piled with fresh bread, jars of golden olive oil, olives, figs, pomegranates and fine delicacies, servants carrying trays toward a royal palace, olive groves in the background."],
+    ["כא", "A graceful deer leaping freely through the green hills of the Galilee above the Sea of Galilee in morning mist, and nearby Naphtali speaks warmly to a small gathered audience."],
+    ["כב", "A fruit tree bursting with fruit beside a spring of fresh water, its branches climbing over a stone wall and spilling down the other side, and standing beside it Joseph. Lush natural colors."],
+    ["כג", "Joseph stands firm and calm while hostile archers on the surrounding rocks shoot arrows that fly past him, stormy dramatic sky."],
+    ["כד", "Joseph draws a bow steady and strong, a shaft of sunlight from above falling on his arms and hands, in the background a shepherd with his flock on a massive rock, no depiction of God."],
+    ["כה", "Panoramic landscape photograph: rain and sunlight pouring from a dramatic sky above, springs and streams bursting from the earth below, a young mother nursing her baby at the doorway of a tent beside abundant flocks of sheep and goats, everything bathed in warm light."],
+    ["כו", "Joseph stands on a high summit among ancient hills stretching to the horizon, sunlight breaking through clouds and crowning his head, his brothers in their distinctly colored tunics standing lower on the slope."],
+    ["כז", "Split-frame photograph: on the left at dawn, a grey wolf hunting in misty hills; on the right at sunset, Benjamin dividing spoils among his warriors around a campfire, contrasting cool morning and warm evening light."],
+    ["כח", "Jacob raises both hands in blessing over the twelve brothers in their distinctly colored tunics, each holding an object from his blessing (a lion pelt, a ship's rope, a sheaf of wheat, a judge's staff, a bow, a basket of bread, a fruit-laden branch), a grand unified composition."],
+    ["כט", "Close scene of Jacob gripping Joseph's hand and speaking his final instructions earnestly, the other brothers in their distinctly colored tunics listening with tears in their eyes."],
+    ["ל", "The Cave of Machpelah: a double cave opening in a rocky hillside within a field near Mamre, surrounded by olive and oak trees, the Hebron hills behind, quiet sacred atmosphere at golden hour."],
+    ["לא", "Interior of the ancient burial cave of Machpelah, softly lit by oil lamps, five burial niches carved into the rock, each holding a linen-wrapped burial with a small clay lamp beside it, dust floating in a beam of light from the entrance, quiet and reverent."],
+    ["לב", "Abraham weighs silver on bronze scales at the city gate of Hebron before Ephron the Hittite and the elders of the sons of Heth, a formal ancient land purchase, the field and cave visible in the distance."],
+    ["לג", "Jacob lies peacefully on his bed with his feet drawn up, eyes closed in eternal rest, soft golden light enveloping him, Joseph bending over his father's face in grief, the other brothers in their distinctly colored tunics weeping around the bed."]
+  ];
+
   const gallery = document.getElementById("gallery");
+  const viewer = document.getElementById("viewer");
+  const vImg = document.getElementById("v-img");
+  const vTitle = document.getElementById("v-title");
+  const vPrompt = document.getElementById("v-prompt");
+  const figures = [];
+  let current = -1;
+
+  const fileFor = i => `br-49-${String(i + 1).padStart(2, "0")}-verse.jpg`;
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -104,17 +201,60 @@
     });
   }, { threshold: 0.12 });
 
-  letters.forEach((letter, i) => {
-    const file = `br-49-${String(i + 1).padStart(2, "0")}-verse.jpg`;
+  verses.forEach(([letter, prompt], i) => {
     const fig = document.createElement("figure");
-    fig.innerHTML = `
-      <a class="frame" href="${file}" target="_blank">
-        <img src="${file}" alt="בראשית מט, ${letter}" loading="lazy">
-      </a>
-      <figcaption>פסוק ${letter}</figcaption>`;
-    fig.querySelector("img").addEventListener("error", () => fig.classList.add("missing"));
+    const btn = document.createElement("button");
+    btn.className = "frame";
+    btn.setAttribute("aria-label", `פסוק ${letter} – הצגת הפרומפט`);
+    const img = document.createElement("img");
+    img.src = fileFor(i);
+    img.alt = prompt;
+    img.title = prompt;
+    img.loading = "lazy";
+    img.addEventListener("error", () => fig.classList.add("missing"));
+    btn.appendChild(img);
+    btn.addEventListener("click", () => openViewer(i));
+    const cap = document.createElement("figcaption");
+    cap.textContent = `פסוק ${letter}`;
+    fig.append(btn, cap);
     gallery.appendChild(fig);
+    figures.push(fig);
     observer.observe(fig);
+  });
+
+  function available(i) { return figures[i] && !figures[i].classList.contains("missing"); }
+
+  function openViewer(i) {
+    current = i;
+    vImg.src = fileFor(i);
+    vImg.alt = verses[i][1];
+    vTitle.textContent = `בראשית מט, ${verses[i][0]}`;
+    vPrompt.textContent = verses[i][1];
+    viewer.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("v-close").focus();
+  }
+  function closeViewer() {
+    viewer.classList.remove("open");
+    document.body.style.overflow = "";
+    if (figures[current]) figures[current].querySelector("button").focus();
+  }
+  function step(dir) {
+    let i = current;
+    do { i += dir; } while (i >= 0 && i < verses.length && !available(i));
+    if (i >= 0 && i < verses.length) openViewer(i);
+  }
+
+  document.getElementById("v-close").addEventListener("click", closeViewer);
+  document.getElementById("v-prev").addEventListener("click", () => step(-1));
+  document.getElementById("v-next").addEventListener("click", () => step(1));
+  document.getElementById("v-open").addEventListener("click", () => window.open(fileFor(current), "_blank"));
+  viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
+  document.addEventListener("keydown", e => {
+    if (!viewer.classList.contains("open")) return;
+    if (e.key === "Escape") closeViewer();
+    if (e.key === "ArrowLeft") step(1);   // RTL: left = next
+    if (e.key === "ArrowRight") step(-1);
   });
 </script>
 </body>
