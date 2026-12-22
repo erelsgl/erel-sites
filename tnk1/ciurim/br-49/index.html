@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בראשית פרק מט – ברכות יעקב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1b1510;
+    --bg2: #2a2018;
+    --gold: #d9b878;
+    --cream: #f3e9d6;
+    --muted: #a8977c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 60%) fixed;
+    color: var(--cream);
+    font-family: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    padding: 72px 20px 48px;
+  }
+  header h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  header p {
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .ornament {
+    width: 140px;
+    height: 1px;
+    margin: 28px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+  figure {
+    margin: 0 0 64px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  figure.visible { opacity: 1; transform: none; }
+  figure.missing { display: none; }
+  .frame {
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(217, 184, 120, 0.25);
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 1.25rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 0 20px 48px;
+    font-size: 1rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>ברכות יעקב</h1>
+  <p>בראשית פרק מט, פסוק אחר פסוק</p>
+  <div class="ornament"></div>
+</header>
+
+<main id="gallery"></main>
+
+<footer>בראשית מט</footer>
+
+<script>
+  // Verse letters 1–33. Images that don't exist yet are hidden automatically,
+  // so this page keeps working as you add br-49-25-verse.jpg … br-49-33-verse.jpg.
+  const letters = ["א","ב","ג","ד","ה","ו","ז","ח","ט","י","יא","יב","יג","יד","טו","טז","יז","יח","יט","כ","כא","כב","כג","כד","כה","כו","כז","כח","כט","ל","לא","לב","לג"];
+  const gallery = document.getElementById("gallery");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+
+  letters.forEach((letter, i) => {
+    const file = `br-49-${String(i + 1).padStart(2, "0")}-verse.jpg`;
+    const fig = document.createElement("figure");
+    fig.innerHTML = `
+      <a class="frame" href="${file}" target="_blank">
+        <img src="${file}" alt="בראשית מט, ${letter}" loading="lazy">
+      </a>
+      <figcaption>פסוק ${letter}</figcaption>`;
+    fig.querySelector("img").addEventListener("error", () => fig.classList.add("missing"));
+    gallery.appendChild(fig);
+    observer.observe(fig);
+  });
+</script>
+</body>
+</html>
