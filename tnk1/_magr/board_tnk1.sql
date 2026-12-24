@@ -18183,3 +18183,19 @@ SET character_set_connection=hebrew;
 			SET newest_child_created_at='2026-12-22 21:23:45'
 			WHERE ktovt_bn='tnk1/sig/9cyur.html';
 
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+		UPDATE board_tnk1
+		SET newest_child_created_at='2026-12-23 15:10:46'
+		WHERE ktovt_bn='tnk1/messages/prqim_t0219_3.html'
+		;
+
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+		UPDATE board_tnk1
+		SET newest_child_created_at='2026-12-23 15:50:42'
+		WHERE ktovt_bn='tnk1/messages/sig_9cyur_1.html'
+		;
+
