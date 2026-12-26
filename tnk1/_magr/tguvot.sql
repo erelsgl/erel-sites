@@ -27841,3 +27841,34 @@ SET character_set_connection=utf8mb3;
 			SET deleted_at='2026-12-25 05:00:51' 
 			WHERE messageid=15562;
 
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+		INSERT INTO tguvot (parent,body,userid,username,created_at) VALUES (
+		'tnk1/messages/prqim_t0416_3.html',
+		'<p>יברך אלהים את בני ישראל והרבנים אשר בקשו סליחה ושבו לאלהים</p><p>וְגַם אָנֹכִי שָׁמַעְתִּי -------- בשורות טובות אחיי ושיהיה לכם שבת שלום</p><p>אל תספרו לפסיכיאטרים שלי פן יאמרו משוגע הוא </p><p>קולות אלהים הוא שומע ויאשפזוני במחלקה סגורה חחחחחחחחחחח</p><p></p>',
+		'115934331744503251746',
+		'DAIAN SHEM',
+		'2026-12-25 12:34:44'
+		)
+		;
+
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+			UPDATE tguvot 
+			SET deleted_at='2026-12-25 12:50:41' 
+			WHERE messageid=15564;
+
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+		INSERT INTO tguvot (parent,body,userid,username,created_at) VALUES (
+		'tnk1/messages/prqim_t0416_3.html',
+		'<p>יברך אלהים את בני ישראל והרבנים אשר בקשו סליחה ושבו לאלהים</p><p>וְגַם אָנֹכִי שָׁמַעְתִּי -------- בשורות טובות אחיי ושיהיה לכם שבת שלום</p>',
+		'115934331744503251746',
+		'DAIAN SHEM',
+		'2026-12-25 12:50:46'
+		)
+		;
+
