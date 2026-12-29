@@ -28151,3 +28151,34 @@ SET character_set_connection=utf8mb3;
 		)
 		;
 
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+		INSERT INTO tguvot (parent,body,userid,username,created_at) VALUES (
+		'tnk1/messages/prqim_t1404_0.html',
+		'<p>ישעיהו כט15: &quot;הוֹי הַמַּעֲמִיקִים מיהוה לַסְתִּר עֵצָה וְהָיָה בְמַחְשָׁךְ מַעֲשֵׂיהֶם וַיֹּאמְרוּ מִי רֹאֵנוּ וּמִי יוֹדְעֵנוּ&quot; </p><p>תהלים י3: &quot;כִּי הִלֵּל רָשָׁע עַל תַּאֲוַת נַפְשׁוֹ וּבֹצֵעַ בֵּרֵךְ נִאֵץ יהוה&quot; </p><p>תהלים כה19: &quot;רְאֵה אוֹיְבַי כִּי רָבּוּ וְשִׂנְאַת חָמָס שְׂנֵאוּנִי&quot;</p><p>על כן שנאו את עם  מְשִׁיחָי וְנְבִיאַי וקראו להם חָמָס חיזבאללה ואיראן</p><p>תהלים קה15-16: &quot;אַל תִּגְּעוּ בִמְשִׁיחָי וְלִנְבִיאַי אַל תָּרֵעוּ וַיִּקְרָא רָעָב עַל הָאָרֶץ כָּל מַטֵּה לֶחֶם שָׁבָר&quot;</p><p> https://tora.quest/tnk1/daian</p><p>------- דַיָּן שֵׁם מְשָׁרֵת-יהוה -------  </p>',
+		'115934331744503251746',
+		'DAIAN SHEM',
+		'2026-12-29 05:52:08'
+		)
+		;
+
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+		INSERT INTO tguvot (parent,body,userid,username,created_at) VALUES (
+		'tnk1/messages/prqim_t1404_0.html',
+		'<p>ישעיהו כט15: &quot;הוֹי הַמַּעֲמִיקִים מיהוה לַסְתִּר עֵצָה וְהָיָה בְמַחְשָׁךְ מַעֲשֵׂיהֶם וַיֹּאמְרוּ מִי רֹאֵנוּ וּמִי יוֹדְעֵנוּ&quot;</p><p>תהלים י3: &quot;כִּי הִלֵּל רָשָׁע עַל תַּאֲוַת נַפְשׁוֹ וּבֹצֵעַ בֵּרֵךְ נִאֵץ יהוה&quot;</p><p>תהלים כה19: &quot;רְאֵה אוֹיְבַי כִּי רָבּוּ וְשִׂנְאַת חָמָס שְׂנֵאוּנִי&quot;</p><p>ככה שנאו את עם מְשִׁיחָי וְנְבִיאַי וקראו להם חָמָס חיזבאללה ואיראן</p><p>תהלים קה15-16: &quot;אַל תִּגְּעוּ בִמְשִׁיחָי וְלִנְבִיאַי אַל תָּרֵעוּ וַיִּקְרָא רָעָב עַל הָאָרֶץ כָּל מַטֵּה לֶחֶם שָׁבָר&quot;</p><p>https://tora.quest/tnk1/daian</p><p>------- דַיָּן שֵׁם מְשָׁרֵת-יהוה -------</p>',
+		'115934331744503251746',
+		'DAIAN SHEM',
+		'2026-12-29 05:58:53'
+		)
+		;
+
+SET character_set_client=utf8mb3;
+SET character_set_connection=utf8mb3;
+
+			UPDATE tguvot 
+			SET deleted_at='2026-12-29 05:58:58' 
+			WHERE messageid=15584;
+
